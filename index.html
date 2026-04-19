@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mini Plateforme IA 🎮💬</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#111827;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:10px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    cursor:pointer;
+    background:#22c55e;
+    color:white;
+    border-radius:5px;
+}
+
+.section{
+    display:none;
+    padding:20px;
+    text-align:center;
+}
+
+.active{
+    display:block;
+}
+
+/* CHAT */
+#chatBox{
+    width:300px;
+    margin:auto;
+    background:white;
+    color:black;
+    border-radius:10px;
+    padding:10px;
+}
+
+.msg{
+    margin:5px;
+    padding:5px;
+}
+
+/* GAME */
+#gameBox{
+    width:300px;
+    height:300px;
+    margin:auto;
+    background:#1f2937;
+    position:relative;
+}
+
+.player{
+    width:30px;
+    height:30px;
+    background:cyan;
+    position:absolute;
+    top:130px;
+    left:10px;
+}
+.obstacle{
+    width:30px;
+    height:30px;
+    background:red;
+    position:absolute;
+    right:0;
+    top:130px;
+}
+
+/* QUIZ */
+.question{
+    margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🌐 Mini Plateforme IA</header>
+
+<nav>
+<button onclick="show('chat')">💬 Chat</button>
+<button onclick="show('game')">🎮 Jeu</button>
+<button onclick="show('quiz')">❓ Quiz</button>
+</nav>
+
+<!-- CHAT -->
+<div id="chat" class="section active">
+<h2>💬 Chat IA simple</h2>
+
+<div id="chatBox"></div>
+<input id="input" placeholder="Écris..." />
+<button onclick="send()">Envoyer</button>
+
+</div>
+
+<!-- GAME -->
+<div id="game" class="section">
+<h2>🎮 Mini jeu</h2>
+
+<div id="gameBox">
+<div class="player" id="player"></div>
+<div class="obstacle" id="obs"></div>
+</div>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+<h2>❓ Quiz Manga</h2>
+
+<div class="question">Qui est le héros de Naruto ?</div>
+<button onclick="answer(true)">Naruto</button>
+<button onclick="answer(false)">Sasuke</button>
+<button onclick="answer(false)">Luffy</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+
+/* NAV */
+function show(id){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* CHAT */
+function send(){
+    let input=document.getElementById("input");
+    let box=document.getElementById("chatBox");
+
+    let user=input.value;
+    if(user=="") return;
+
+    box.innerHTML+="<div class='msg'>👤 "+user+"</div>";
+
+    let bot="🤖 Je ne comprends pas mais j'apprends !";
+
+    if(user.includes("bonjour")) bot="👋 Salut !";
+    if(user.includes("anime")) bot="🔥 J'aime Naruto et One Piece";
+
+    box.innerHTML+="<div class='msg'>"+bot+"</div>";
+
+    input.value="";
+}
+
+/* GAME */
+let obs=document.getElementById("obs");
+let pos=300;
+
+function move(){
+    pos-=5;
+    obs.style.right=pos+"px";
+
+    if(pos<0){
+        pos=300;
+    }
+
+    requestAnimationFrame(move);
+}
+move();
+
+/* QUIZ */
+function answer(ok){
+    if(ok){
+        document.getElementById("result").innerText="✅ Bonne réponse !";
+    }else{
+        document.getElementById("result").innerText="❌ Mauvaise réponse";
+    }
+}
+
+</script>
+
+</body>
+</html>
